@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Çekaj Rent a Car - Deçan</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<style>
+:root {
+  --red: #c8001e;
+  --red-light: #fdf0f2;
+  --red-mid: #fbd5db;
+  --dark: #1a1a1a;
+  --gray: #6b7280;
+  --light: #f9f8f7;
+  --white: #ffffff;
+  --border: #e8e4e0;
+  --green: #16a34a;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--white); color: var(--dark); font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+a { text-decoration: none; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; width: 100%;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 48px;
+  height: 64px;
+  display: flex; justify-content: space-between; align-items: center;
+  z-index: 1000;
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem; font-weight: 700; color: var(--dark); letter-spacing: -0.3px;
+}
+.nav-logo span { color: var(--red); }
+.nav-links { display: flex; gap: 32px; }
+.nav-links a { font-size: 0.85rem; font-weight: 500; color: var(--gray); letter-spacing: 0.03em; transition: color 0.2s; }
+.nav-links a:hover { color: var(--dark); }
+
+/* HERO */
+header {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 80px 48px 60px;
+  background: var(--white);
+  position: relative; overflow: hidden;
+}
+.hero-bg-circle {
+  position: absolute; right: -200px; top: 50%;
+  transform: translateY(-50%);
+  width: 680px; height: 680px;
+  background: var(--red-light);
+  border-radius: 50%; z-index: 0;
+}
+.hero-inner { position: relative; z-index: 1; max-width: 620px; }
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--red-light); color: var(--red);
+  font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 6px 14px; border-radius: 100px; margin-bottom: 32px;
+  border: 1px solid var(--red-mid);
+}
+header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 6vw, 5.2rem); font-weight: 800;
+  line-height: 1.05; letter-spacing: -2px; color: var(--dark); margin-bottom: 24px;
+}
+header h1 em { font-style: normal; color: var(--red); }
+header p { font-size: 1.1rem; font-weight: 300; color: var(--gray); margin-bottom: 44px; line-height: 1.6; max-width: 420px; }
+.hero-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 15px 28px; border-radius: 10px;
+  font-family: 'Inter', sans-serif; font-size: 0.92rem; font-weight: 600;
+  transition: transform 0.18s, box-shadow 0.18s;
+  cursor: pointer; border: none;
+}
+.btn-primary { background: var(--red); color: #fff; box-shadow: 0 4px 20px rgba(200,0,30,0.28); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(200,0,30,0.38); }
+.btn-secondary { background: #fff; color: var(--green); border: 1.5px solid #86efac; }
+.btn-secondary:hover { transform: translateY(-2px); background: #f0fdf4; }
+
+.hero-stats {
+  display: flex; gap: 40px; margin-top: 52px;
+  padding-top: 36px; border-top: 1px solid var(--border);
+}
+.stat-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--dark); }
+.stat-label { font-size: 0.78rem; color: var(--gray); margin-top: 3px; }
+
+/* SECTIONS */
+.section { padding: 96px 48px; max-width: 1140px; margin: 0 auto; }
+.section-meta { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.section-line { width: 28px; height: 2px; background: var(--red); border-radius: 2px; }
+.section-tag { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); }
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 700;
+  letter-spacing: -1px; color: var(--dark); margin-bottom: 48px; line-height: 1.1;
+}
+
+/* SERVICES */
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 16px; padding: 28px 24px;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.card:hover { border-color: var(--red-mid); transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.07); }
+.card-icon {
+  width: 44px; height: 44px; background: var(--red-light); border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 16px; color: var(--red);
+}
+.card-icon svg { width: 20px; height: 20px; stroke: var(--red); }
+.card h3 { font-size: 0.95rem; font-weight: 600; color: var(--dark); }
+
+/* WHY */
+.why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+.why-item {
+  background: var(--light); border-radius: 16px; padding: 32px 24px;
+  text-align: center; border: 1px solid var(--border);
+  transition: transform 0.2s, border-color 0.2s;
+}
+.why-item:hover { transform: translateY(-3px); border-color: var(--red-mid); }
+.why-item .why-icon {
+  width: 48px; height: 48px; background: var(--red-light); border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 16px;
+}
+.why-item .why-icon svg { width: 22px; height: 22px; stroke: var(--red); }
+.why-item h3 { font-size: 0.92rem; font-weight: 600; color: var(--dark); }
+
+/* DIVIDER */
+.divider { border: none; border-top: 1px solid var(--border); margin: 0 48px; }
+
+/* MAP */
+iframe {
+  width: 100%; height: 340px; border: none;
+  border-radius: 16px; margin-top: 24px;
+  border: 1px solid var(--border);
+}
+
+/* CONTACT */
+.contact-wrap { display: grid; grid-template-columns: 1fr 1.6fr; gap: 60px; align-items: start; }
+.contact-info p { font-size: 1rem; color: var(--gray); font-weight: 300; line-height: 1.7; margin-bottom: 32px; }
+.contact-detail {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 16px; font-size: 0.95rem; color: var(--dark); font-weight: 500;
+}
+.contact-detail-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: var(--red-light); display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.contact-detail-icon svg { width: 18px; height: 18px; stroke: var(--red); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-full { grid-column: 1 / -1; }
+form input, form textarea {
+  width: 100%; padding: 13px 16px;
+  background: var(--light); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--dark);
+  font-family: 'Inter', sans-serif; font-size: 0.92rem;
+  transition: border-color 0.2s, box-shadow 0.2s; outline: none;
+}
+form input::placeholder, form textarea::placeholder { color: #aaa; }
+form input:focus, form textarea:focus {
+  border-color: var(--red-mid); background: var(--white);
+  box-shadow: 0 0 0 3px rgba(200,0,30,0.07);
+}
+form textarea { resize: vertical; min-height: 120px; }
+
+/* FOOTER */
+footer { background: var(--dark); color: #fff; padding: 60px 48px 36px; }
+.footer-top {
+  display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 48px;
+  padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.footer-logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: #fff; margin-bottom: 12px; }
+.footer-logo span { color: #f87171; }
+.footer-desc { font-size: 0.88rem; color: rgba(255,255,255,0.45); line-height: 1.7; }
+.footer-col h4 { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 18px; }
+.footer-col p { font-size: 0.9rem; color: rgba(255,255,255,0.65); margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+.footer-bottom { padding-top: 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+.footer-bottom p { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+
+/* ANIMATIONS */
+.fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.55s ease, transform 0.55s ease; }
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 768px) {
+  nav { padding: 0 20px; }
+  .nav-links { gap: 18px; }
+  header { padding: 100px 24px 60px; }
+  .hero-bg-circle { width: 400px; height: 400px; right: -150px; }
+  .hero-stats { gap: 24px; flex-wrap: wrap; }
+  .section { padding: 70px 24px; }
+  .contact-wrap { grid-template-columns: 1fr; gap: 32px; }
+  .form-row { grid-template-columns: 1fr; }
+  footer { padding: 48px 24px 28px; }
+  .footer-top { grid-template-columns: 1fr; gap: 28px; }
+  .divider { margin: 0 24px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Çekaj <span>Rent</span></div>
+  <div class="nav-links">
+    <a href="#services">Shërbimet</a>
+    <a href="#why">Pse ne</a>
+    <a href="#contact">Kontakt</a>
+  </div>
+</nav>
+
+<header>
+  <div class="hero-bg-circle"></div>
+  <div class="hero-inner">
+    <div class="hero-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Deçan, Kosovë</div>
+    <h1>Rent a Car<br><em>Çekaj</em></h1>
+    <p>Makina të sigurta, shërbim i shpejtë dhe pa asnjë tarifë të fshehta.</p>
+    <div class="hero-btns">
+      <a href="tel:044364731" class="btn btn-primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.92a16 16 0 0 0 6.29 6.29l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Thirr Tani</a>
+      <a href="https://wa.me/38344364731" class="btn btn-secondary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> WhatsApp</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">Shërbim</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Besueshmëri</div>
+      </div>
+      <div>
+        <div class="stat-num">0</div>
+        <div class="stat-label">Tarifa të fshehta</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="section" id="services">
+  <div class="section-meta fade-up"><div class="section-line"></div><span class="section-tag">Çfarë ofrojmë</span></div>
+  <h2 class="fade-up">Shërbimet tona</h2>
+  <div class="services-grid">
+    <div class="card fade-up"><div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><h3>Dorëzim në Aeroport</h3></div>
+    <div class="card fade-up"><div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><h3>Qira ditore &amp; javore</h3></div>
+    <div class="card fade-up"><div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3>Makina të pastra</h3></div>
+    <div class="card fade-up"><div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><h3>Shërbim i shpejtë</h3></div>
+    <div class="card fade-up"><div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><h3>Pa tarifa të fshehta</h3></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="why">
+  <div class="section-meta fade-up"><div class="section-line"></div><span class="section-tag">Arsyeja jonë</span></div>
+  <h2 class="fade-up">Pse të na zgjedhni</h2>
+  <div class="why-grid">
+    <div class="why-item fade-up"><div class="why-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3>Besueshmëri</h3></div>
+    <div class="why-item fade-up"><div class="why-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><h3>Shpejtësi</h3></div>
+    <div class="why-item fade-up"><div class="why-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><h3>Çmime të mira</h3></div>
+    <div class="why-item fade-up"><div class="why-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><h3>Lokacion i lehtë</h3></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section">
+  <div class="section-meta fade-up"><div class="section-line"></div><span class="section-tag">Ku jemi</span></div>
+  <h2 class="fade-up">Lokacioni</h2>
+  <p class="fade-up" style="color:var(--gray)">Na gjeni në Deçan, Kosovë</p>
+  <iframe src="https://maps.google.com/maps?q=Decan%20Kosovo&t=&z=13&ie=UTF8&iwloc=&output=embed" class="fade-up"></iframe>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="contact">
+  <div class="section-meta fade-up"><div class="section-line"></div><span class="section-tag">Na shkruani</span></div>
+  <h2 class="fade-up">Kontakto</h2>
+  <div class="contact-wrap">
+    <div class="contact-info fade-up">
+      <p>Jemi këtu për ju çdo ditë. Na kontaktoni me telefon, WhatsApp ose duke plotësuar formularin.</p>
+      <div class="contact-detail"><div class="contact-detail-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.92a16 16 0 0 0 6.29 6.29l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>044 364 731</div>
+      <div class="contact-detail"><div class="contact-detail-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>Deçan, Kosovë</div>
+    </div>
+    <form onsubmit="sendToWhatsApp(event)" class="fade-up">
+      <div class="form-row">
+        <input type="text" id="name" placeholder="Emri" required>
+        <input type="text" id="phone" placeholder="Numri" required>
+        <textarea id="message" placeholder="Mesazhi" required class="form-full"></textarea>
+        <div class="form-full">
+          <button type="submit" class="btn btn-primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Dërgo në WhatsApp</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">Çekaj <span>Rent a Car</span></div>
+      <p class="footer-desc">Shërbim i besueshëm dhe i shpejtë në zemër të Deçanit, Kosovë.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shërbimet</h4>
+      <p><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg> Dorëzim Aeroport</p>
+      <p><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Qira ditore</p>
+      <p><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><polyline points="20 6 9 17 4 12"/></svg> Pa tarifa</p>
+    </div>
+    <div class="footer-col">
+      <h4>Kontakt</h4>
+      <p><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.92a16 16 0 0 0 6.29 6.29l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> 044 364 731</p>
+      <p><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Deçan, Kosovë</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Çekaj Rent a Car</p>
+    <p>Website created by Ledion Mula</p>
+  </div>
+</footer>
+
+<script>
+function sendToWhatsApp(e) {
+  e.preventDefault();
+  const name = document.getElementById('name').value;
+  const phone = document.getElementById('phone').value;
+  const message = document.getElementById('message').value;
+  const url = "https://wa.me/38344364731?text=" + encodeURIComponent(
+    "Emri: " + name + "\nNumri: " + phone + "\nMesazhi: " + message
+  );
+  window.open(url, '_blank');
+}
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 70);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
